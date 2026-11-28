@@ -421,7 +421,8 @@ var ICONS = {
   calc: '<rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
   phone: '<rect x="7" y="2.5" width="10" height="19" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   rename: '<path d="M6 3h8l4 4v6M6 3v18h6M14 3v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 21l1-3 4.5-4.5 2 2L17 20z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
-  download: '<path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+  download: '<path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  play: '<rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5v5l4.5-2.5z" fill="currentColor"/><path d="M8 20h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
 };
 ICONS.sdlabel = '<path d="M9 3v18M3 9h18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2" stroke-linecap="round"/><rect x="6.5" y="6.5" width="5" height="5" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="14" width="9" height="6" rx="1" stroke="currentColor" stroke-width="1.8"/>';
 ICONS.lisp = '<path d="M8 4l7.5 16M11.5 11.5L6 20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 3l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>';
@@ -479,7 +480,11 @@ var ITEMS = [
   { name: "SADA Download for Android", group: "apps", icon: "download", kind: "Android app", locked: "SADA Download for Android",
     desc:"Fast downloads over many connections with resume, groups, speed limits and a schedule, torrents, cloud links (Drive, Dropbox, MediaFire) and whole profiles, and a Chrome-style browser with ad, tracker, pop-up and video-ad blocking, saved passwords, tab groups and secure DNS that downloads videos from YouTube, Facebook, Instagram, TikTok, Telegram channels and more. Manga and webtoon chapters with a library and Arabic speech bubbles, an EPUB and PDF reader, podcasts, its own player with Watch together and Cast to TV, themes and Arabic. Password needed to download.",
     compat: ["Android 8+"], where: "Open the APK on your phone and allow \"Install unknown apps\"",
-    badge: "Updated" }
+    badge: "Updated" },
+  { name: "SadaStreamerX", group: "apps", icon: "play", kind: "Android app", locked: "SadaStreamerX",
+    desc: "Movies, series and anime with posters, seasons and episodes from free catalogs (no account or key needed), played from the sites you add yourself: just a site's address and it finds the title, the episode and the video. Server and quality switching, continue watching, My List, subtitles and casting. Nothing built in. Password needed to download.",
+    compat: ["Android 7+"], where: "Open the APK on your phone and allow \"Install unknown apps\"",
+    badge: "New" }
 ];
 // Password-protected downloads, newest version first; the newest 3 stay on the site.
 // Written by release-tools\Publish-LockedDownload.ps1: keep it plain JSON between the markers.
@@ -502,6 +507,11 @@ var LOCKED = /*LOCKED-JSON-START*/{
     { "version": "0.1.2", "file": "SADA_Download_Android_0.1.2.apk", "size": "66.1 MB", "sha": "9b073a25d94b841a6c3bfb34464b732e18e46c112a091565eebcb64b48722be3",
       "enc": ["dl/SADA_Download_Android_0.1.2.apk.sada.1", "dl/SADA_Download_Android_0.1.2.apk.sada.2", "dl/SADA_Download_Android_0.1.2.apk.sada.3", "dl/SADA_Download_Android_0.1.2.apk.sada.4", "dl/SADA_Download_Android_0.1.2.apk.sada.5", "dl/SADA_Download_Android_0.1.2.apk.sada.6", "dl/SADA_Download_Android_0.1.2.apk.sada.7", "dl/SADA_Download_Android_0.1.2.apk.sada.8", "dl/SADA_Download_Android_0.1.2.apk.sada.9"],
       "source": "dl/SADA_Download_Android_source_0.1.2.zip.sada", "sourceName": "SADA_Download_Android_source_0.1.2.zip" }
+  ],
+  "SadaStreamerX": [
+    { "version": "0.4.1", "file": "SadaStreamerX.apk", "size": "4.0 MB", "sha": "579205cf3de7587265b0aa307581d1c44c0a71008dd1eb6c7864c9f6aab99acd",
+      "enc": ["dl/SadaStreamerX_0.4.1.apk.sada"],
+      "source": "", "sourceName": "" }
   ]
 }/*LOCKED-JSON-END*/;
 // A locked card shows its newest version; the others are listed under "Older versions".
@@ -524,7 +534,8 @@ var TAGS = {
   "SADA Struct Helper Android": "phone mobile apk calculator pdf reports ai gemini android",
   "File Renamer Pro": "rename renamer files drawings bulk batch sheet numbers parts undo preview",
   "SADA Download": "download manager downloader torrent video youtube resume browser extension chrome edge firefox",
-  "SADA Download for Android": "download manager downloader video youtube mp3 subtitles playlists ad blocker browser phone apk torrent manga webtoon podcast epub pdf telegram drive mediafire"
+  "SADA Download for Android": "download manager downloader video youtube mp3 subtitles playlists ad blocker browser phone apk torrent manga webtoon podcast epub pdf telegram drive mediafire",
+  "SadaStreamerX": "streamer player movies series anime tv shows episodes watch phone apk sab7a"
 };
 var GROUP_LABEL = {}; GROUPS.forEach(function (g) { GROUP_LABEL[g.id] = g.label; });
 // lower-case, punctuation to spaces: "File-Renamer" and "file renamer" match the same way
