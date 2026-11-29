@@ -412,6 +412,7 @@ footer a:hover { color: var(--fg); }
 
 <script>
 var REL = "https://github.com/Abdalla0120/sada-installers/releases/latest/download/";
+var TAG_REL = "https://github.com/Abdalla0120/sada-installers/releases/download/";
 var ICONS = {
   struct: '<path d="M4 4h4v4H4zM16 4h4v4h-4zM4 16h4v4H4zM16 16h4v4h-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 6h8M8 18h8M6 8v8M18 8v8" stroke="currentColor" stroke-width="1.8"/>',
   steel: '<path d="M5 4h14M5 20h14M12 4v16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
@@ -432,10 +433,10 @@ var GROUPS = [
   { id: "apps", label: "Desktop & mobile" }
 ];
 var ITEMS = [
-  { name: "SADA Struct Toolbox", group: "revit", icon: "struct", kind: "Revit add-in for concrete", file: "SADA_Struct_Toolbox_Setup.exe", size: "84.7 MB", version: "2026.11.16",
+  { name: "SADA Struct Toolbox", group: "revit", icon: "struct", kind: "Revit add-in for concrete", file: "SADA_Struct_Toolbox_Setup.exe", size: "85.0 MB", version: "2026.11.29",
     desc: "Automatic dimensions for columns, beams, grids and foundations, plus column, wall and beam selectors with a plan alignment check, drawing spell check, Link Builder, batch export and model checks.",
     compat: ["Revit 2023 to 2027"], where: "%APPDATA%\\Autodesk\\Revit\\Addins\\<year>",
-    sha: "6ab3e66bd2add04fe49c72a5e1af49e901a218978c94d67e355c791b0f3a79cb", badge: "Updated" },
+    sha: "4f711bd1c977e85d9a1b9e85119fd8177afc8ed5f7d0d187d0c052ce7cb6c7a0", tag: "struct-v2026.11.29", badge: "Updated" },
   { name: "SADA Steel Toolbox", group: "revit", icon: "steel", kind: "Revit add-in for steel", file: "SADA_Steel_Toolbox_Setup.exe", size: "2.5 MB", version: "1.0.0",
     desc: "Centreline dimensions, piece marks, steel takeoff, member checks to AISC 360 and EC3, SAP2000 export and drawing spell check.",
     compat: ["Revit 2023 to 2027"], where: "%APPDATA%\\Autodesk\\Revit\\Addins\\<year>\\SADASteelToolbox",
@@ -568,7 +569,7 @@ function card(a, i) {
       '<div><dt>SHA-256</dt><dd class="hash"><code>' + a.sha + '</code><button class="copy" type="button" data-sha="' + a.sha + '" aria-label="Copy the SHA-256 of ' + esc(a.name) + '">Copy</button></dd></div>' +
     '</dl>' +
     (a.locked ? lockedFoot(a, i) :
-    '<div class="tool-foot"><a class="btn btn-primary" href="' + REL + a.file + '">' + DL_ICON + esc(a.btn || "Download") + ' <span class="size">' + a.size + '</span></a>' +
+    '<div class="tool-foot"><a class="btn btn-primary" href="' + (a.tag ? TAG_REL + a.tag + "/" : REL) + a.file + '">' + DL_ICON + esc(a.btn || "Download") + ' <span class="size">' + a.size + '</span></a>' +
       '<button class="btn btn-quiet" type="button" data-meta="meta-' + i + '" aria-expanded="false" aria-controls="meta-' + i + '">Install details</button></div>') +
   '</article>';
 }
