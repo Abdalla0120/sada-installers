@@ -434,7 +434,7 @@ var GROUPS = [
 ];
 var ITEMS = [
   { name: "SADA Struct Toolbox", group: "revit", icon: "struct", kind: "Revit add-in for concrete", file: "SADA_Struct_Toolbox_Setup.exe", size: "85.0 MB", version: "2026.11.29",
-    desc: "Automatic dimensions for columns, beams, grids and foundations, plus column, wall and beam selectors with a plan alignment check, drawing spell check, Link Builder, batch export and model checks.",
+    desc: "Automatic dimensions for columns, beams, grids and foundations, plus column, wall and beam selectors with a plan alignment check, drawing spell check, Link Builder, batch export and model checks. New: AI Chat inside Revit (Claude, OpenAI Codex or Google Gemini work on the open model, changes only when you allow them) and The IDier, which finds any element of the model and its loaded links by ID, mark, type, level or any parameter value, then selects and zooms to it.",
     compat: ["Revit 2023 to 2027"], where: "%APPDATA%\\Autodesk\\Revit\\Addins\\<year>",
     sha: "4f711bd1c977e85d9a1b9e85119fd8177afc8ed5f7d0d187d0c052ce7cb6c7a0", tag: "struct-v2026.11.29", badge: "Updated" },
   { name: "SADA Steel Toolbox", group: "revit", icon: "steel", kind: "Revit add-in for steel", file: "SADA_Steel_Toolbox_Setup.exe", size: "2.5 MB", version: "1.0.0",
@@ -524,7 +524,7 @@ ITEMS.forEach(function (a) {
 });
 // Extra search words per tool (features, file types and other words people type), not shown on the cards.
 var TAGS = {
-  "SADA Struct Toolbox": "concrete dimension dimensions columns beams grids foundations footings walls selector alignment spell check link builder batch export model checks rebar ribbon",
+  "SADA Struct Toolbox": "concrete dimension dimensions columns beams grids foundations footings walls selector alignment spell check link builder batch export model checks rebar ribbon ai chat assistant claude codex gemini antigravity mcp bridge idier id search find element links",
   "SADA Steel Toolbox": "steel dimensions piece marks takeoff quantities aisc ec3 eurocode member check sap2000 export spell",
   "SADA Arch Toolbox": "architecture rooms finishes doors windows marks elevations sheets walls cad lines excel enlarged plans model health",
   "SADA Parapet Tool": "parapet posts beams roof linked model",
