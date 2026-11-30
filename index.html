@@ -230,6 +230,8 @@ footer a:hover { color: var(--fg); }
 .older { width: 100%; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
 .older summary { cursor: pointer; }
 .older summary:hover { color: var(--fg); }
+    .older-open { margin-top: 12px; }
+    .older-open a.lock-src { text-decoration: none; }
 .older ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
 .older li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; }
 .older-v { color: var(--fg); min-width: 7em; }
@@ -718,6 +720,42 @@ if (!qBox.value && tqBox && tqBox.value) qBox.value = tqBox.value;
 if (tqBox) tqBox.value = qBox.value;
 applyFilter();
 if (startQ) jumpToTools();
+
+// ---- Older versions of the normal downloads ----------------------------------------------------
+// Read live from the public GitHub releases, so every release appears by itself and an archived one disappears.
+// If GitHub can not be reached the cards simply stay as they are.
+var REL_API = "https://api.github.com/repos/Abdalla0120/sada-installers/releases?per_page=100";
+function verOf(tag) { var m = /-v(.+)$/.exec(tag); return m ? { text: "v" + m[1], key: m[1] } : { text: "Release of " + tag.replace(/^v/, ""), key: "" }; }
+// 1.10 is newer than 1.9; the old shared release (no product in its tag) is always the oldest
+function cmpVer(a, b) {
+  if (!a || !b) return (a ? 1 : 0) - (b ? 1 : 0);
+  var x = a.split(/[.-]/), y = b.split(/[.-]/);
+  for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (parseInt(x[i], 10) || 0) - (parseInt(y[i], 10) || 0); if (d) return d; }
+  return 0;
+}
+function addOlder(rels) {
+  ITEMS.forEach(function (a, i) {
+    if (a.locked) return;
+    var old = [];
+    rels.forEach(function (r) {
+      if (r.draft || r.prerelease) return;
+      var v = verOf(r.tag_name), as = (r.assets || []).filter(function (x) { return x.name === a.file; })[0];
+      if (!as || r.tag_name === a.tag || (!a.tag && !v.key)) return;                    // the card's own version
+      if (v.key && cmpVer(v.key, a.version) >= 0) return;                               // newer than the card: not an older version
+      old.push({ v: v, url: TAG_REL + encodeURIComponent(r.tag_name) + "/" + encodeURIComponent(a.file), size: (as.size / 1048576).toFixed(1) + " MB",
+        date: String(r.published_at || "").slice(0, 10), sha: /^sha256:[0-9a-f]{64}$/.test(as.digest || "") ? as.digest.slice(7) : "" });
+    });
+    var el = document.querySelector('#list .tool[data-i="' + i + '"]');
+    if (!old.length || !el || el.querySelector(".older")) return;
+    old.sort(function (p, q) { return cmpVer(q.v.key, p.v.key); });
+    el.insertAdjacentHTML("beforeend", '<details class="older older-open"><summary>Older versions (' + old.length + ')</summary><ul>' + old.map(function (o) {
+      return '<li><span class="older-v">' + esc(o.v.text) + ' <span class="size">' + esc(o.size) + (o.v.key && o.date ? " &middot; " + esc(o.date) : "") + '</span></span>' +
+        '<a class="lock-src" href="' + esc(o.url) + '" aria-label="Download ' + esc(a.name) + " " + esc(o.v.text) + '">Download</a>' +
+        (o.sha ? '<code class="older-sha" title="SHA-256">' + esc(o.sha) + '</code>' : '') + '</li>';
+    }).join("") + '</ul><p class="older-note">Older versions miss later fixes, including security fixes.</p></details>');
+  });
+}
+try { fetch(REL_API).then(function (r) { return r.ok ? r.json() : []; }).then(addOlder).catch(function () {}); } catch (err) {}
 
 document.getElementById("filters").addEventListener("click", function (e) {
   var b = e.target.closest("[data-f]"); if (!b) return;
