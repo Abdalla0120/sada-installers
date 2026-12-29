@@ -251,6 +251,7 @@ footer a:hover { color: var(--fg); }
     <nav class="nav" aria-label="Page sections">
       <a href="#tools" class="keep">Tools</a>
       <a href="https://abdalla0120.github.io/sada-installers/pdf.html" class="keep">PDF tools</a>
+      <a href="#downgrade">Downgrade</a>
       <a href="#private">Browser &amp; Download</a>
       <a href="#install">Installation</a>
       <a href="#faq">FAQ</a>
@@ -359,6 +360,9 @@ footer a:hover { color: var(--fg); }
       <p class="result" id="result" role="status" aria-live="polite" hidden></p>
       <div id="list"></div>
       <p class="empty" id="empty" hidden>No tool matches that search. Try a product name, a feature such as <em>dimensions</em> or <em>lisp</em>, or a year such as 2025. <button type="button" class="linkbtn" data-clear>Clear search</button></p>
+
+      <!-- Downgrade tab: drawn by downgrade/downgrade.js the first time it opens. -->
+      <div id="downgrade" hidden></div>
 
       <!-- Password-protected tab: the cards are drawn only after the password has opened a file. -->
       <div id="private" hidden>
@@ -858,12 +862,13 @@ function renderFilters() {
     var n = cards.filter(function (c) { return (o.id === "all" || c.getAttribute("data-group") === o.id) && matches(c, words); }).length;
     return '<button type="button" data-f="' + o.id + '" aria-pressed="' + (o.id === active) + '">' + esc(o.label) + ' <span class="n">' + n + '</span></button>';
   }).join("") +
+    '<button type="button" data-f="downgrade" aria-pressed="' + (active === "downgrade") + '">Downgrade</button>' +
     '<button type="button" data-f="private" aria-pressed="' + (active === "private") + '" title="Password protected">' + lockIcon(!!PW) + esc(PRIVATE_LABEL) + '</button>';
 }
 function applyFilter() {
-  var raw = qBox.value.trim(), words = terms(raw), shown = 0, hiddenByGroup = 0, res = $("result"), priv = active === "private";
-  $("list").hidden = priv; $("private").hidden = !priv;
-  if (priv) { res.hidden = true; $("empty").hidden = true; renderFilters(); return; }
+  var raw = qBox.value.trim(), words = terms(raw), shown = 0, hiddenByGroup = 0, res = $("result"), priv = active === "private", down = active === "downgrade";
+  $("list").hidden = priv || down; $("private").hidden = !priv; $("downgrade").hidden = !down;
+  if (priv || down) { res.hidden = true; $("empty").hidden = true; renderFilters(); return; }
   document.querySelectorAll("#list .tool").forEach(function (c) {
     var a = ITEMS[+c.getAttribute("data-i")], hit = matches(c, words);
     var ok = hit && (active === "all" || c.getAttribute("data-group") === active);
@@ -884,8 +889,18 @@ function applyFilter() {
   $("empty").hidden = shown !== 0 || hiddenByGroup !== 0;
   renderFilters();
 }
+// The converter is a separate file, loaded only when someone opens its tab.
+function loadDowngrade() {
+  var box = $("downgrade"); if (box.firstChild && !box.hasAttribute("data-failed")) return;
+  box.removeAttribute("data-failed"); box.innerHTML = '<p class="empty">Loading&hellip;</p>';
+  var s = document.createElement("script"); s.src = DL_BASE + "downgrade/downgrade.js";
+  s.onload = function () { window.SadaDowngrade.mount(box, DL_BASE); };
+  s.onerror = function () { s.remove(); box.setAttribute("data-failed", "1"); box.innerHTML = '<p class="empty">The converter could not be loaded. Check your connection and open this tab again.</p>'; };
+  document.head.appendChild(s);
+}
 function openTab(id) {
-  if (id === "private") qBox.value = "";
+  if (id === "private" || id === "downgrade") qBox.value = "";
+  if (id === "downgrade") loadDowngrade();
   active = id; applyFilter();
   var b = document.querySelector('#filters [data-f="' + id + '"]'), row = $("filters");
   // keep the chosen tab in sight when the row scrolls sideways (phones)
@@ -894,7 +909,7 @@ function openTab(id) {
 }
 function setQuery(v) {
   qBox.value = v;
-  if (v && active === "private") active = "all";
+  if (v && (active === "private" || active === "downgrade")) active = "all";
   applyFilter();
 }
 // Instant scrollTo (not smooth scrollIntoView): inside the App Store's embedded Apps Script frame
@@ -913,7 +928,7 @@ $("list").innerHTML = GROUPS.map(function (g) {
 try { var startQ = new URLSearchParams(location.search).get("q"); if (startQ) qBox.value = startQ; } catch (err) {}
 applyFilter();
 if (startQ) jumpToTools();
-if (location.hash === "#private") { openTab("private"); jumpToTools(); }
+if (location.hash === "#private" || location.hash === "#downgrade") { openTab(location.hash.slice(1)); jumpToTools(); }
 
 // ---- Older versions of the normal downloads ----------------------------------------------------
 // Read live from the public GitHub releases, so every release appears by itself and an archived one disappears.
@@ -991,8 +1006,9 @@ document.addEventListener("click", function (e) {
   var a = e.target.closest('a[href^="#"]'); if (!a) return;
   var id = a.getAttribute("href").slice(1);
   if (id === "private") { e.preventDefault(); openTab("private"); jumpToTools(); if (!PW) $("gate-pw").focus({ preventScroll: true }); return; }
+  if (id === "downgrade") { e.preventDefault(); openTab("downgrade"); jumpToTools(); return; }
   var el = $(id); if (!el) return;
-  if (id === "tools" && active === "private") openTab("all");
+  if (id === "tools" && (active === "private" || active === "downgrade")) openTab("all");
   e.preventDefault(); el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 </script>
