@@ -1,0 +1,15 @@
+LibreOffice for the web, used by pdf.html to open Word, Excel and PowerPoint files.
+
+Package:  @matbee/libreoffice-converter 2.7.2 (https://github.com/matbeedotcom/libreoffice-document-converter)
+Program:  LibreOffice, (c) The Document Foundation and contributors (https://www.libreoffice.org)
+Licence:  Mozilla Public License 2.0, https://www.mozilla.org/MPL/2.0/
+Source:   https://git.libreoffice.org/core and the package address above
+
+The .bin files here are the package's own files, cut into pieces and packed with gzip. One file is changed:
+soffice.js no longer builds functions from strings, so that it runs under this page's security policy.
+patch.ps1 in this folder is that change, complete, under the same licence.
+
+LibreOffice also contains parts under other licences (fonts under the SIL Open Font License among them).
+They are listed at https://www.libreoffice.org/about-us/licenses/
+
+LibreOffice is a trademark of The Document Foundation, which has no part in this site.

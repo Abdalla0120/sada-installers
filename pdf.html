@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- connect-src names only the library host: this page has nowhere to send a file to. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://cdn.sheetjs.com; worker-src blob:; connect-src blob: data: https://cdn.jsdelivr.net; img-src data: blob:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: blob: https://fonts.gstatic.com https://cdn.jsdelivr.net; frame-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<!-- connect-src names only this site and the library host: files people add are read here and sent nowhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://cdn.sheetjs.com; worker-src 'self' blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net; img-src data: blob:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: blob: https://fonts.gstatic.com https://cdn.jsdelivr.net; frame-src 'self' blob:; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SADA PDF Tools</title>
 <meta name="description" content="Combine, convert, split, compress, number, sign and protect PDF files in your browser. Files are not uploaded.">
@@ -122,19 +122,19 @@ footer { border-top: 1px solid var(--line); padding-block: 24px 36px; font-size:
 <main class="container">
   <div class="head">
     <h1>PDF tools</h1>
-    <p>Add PDFs, pictures, Word or Excel files, put the pages in order, then save them as one PDF or convert them. The work happens in your browser: your files are not uploaded.</p>
+    <p>Add PDFs, Office files, drawings or pictures, put the pages in order, then save them as one PDF or convert them. The work happens in your browser: your files are not uploaded.</p>
   </div>
-  <input type="file" id="pick" multiple hidden accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.svg,.docx,.xlsx,.xls,.xlsm,.ods,.csv,.tsv,.txt,.md,.log,.json,.xml,.html,.htm">
+  <input type="file" id="pick" multiple hidden accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.svg,.docx,.docm,.doc,.dot,.dotx,.rtf,.odt,.epub,.pptx,.ppt,.pps,.ppsx,.pptm,.odp,.xlsx,.xls,.xlsm,.xlsb,.ods,.csv,.tsv,.dwg,.dxf,.tif,.tiff,.txt,.md,.log,.json,.xml,.html,.htm">
 
   <section id="empty" aria-label="Add files">
     <div class="drop">
       <h2>Drop files here</h2>
-      <p>PDF, JPG, PNG, WebP, GIF, BMP, SVG, Word (.docx), Excel (.xlsx, .xls), CSV, text and HTML. Add as many as you like.</p>
+      <p>PDF, Word, Excel, PowerPoint, AutoCAD drawings (DWG, DXF), pictures (JPG, PNG, TIFF, WebP, SVG), text and HTML. Add as many as you like.</p>
       <button class="btn btn-primary" type="button" data-pick>Choose files</button>
     </div>
     <ul class="can">
       <li><h3>Combine</h3>Many files of any kind into one PDF, in the order you choose.</li>
-      <li><h3>Convert</h3>To PDF, or from PDF to Word, Excel, text, PNG or JPG.</li>
+      <li><h3>Convert</h3>To PDF, or from PDF to Word, Excel, text, PNG or JPG. Scans too, in English and Arabic.</li>
       <li><h3>Arrange</h3>Reorder, rotate, delete, extract or split pages.</li>
       <li><h3>Finish</h3>Compress, crop, number, watermark, sign, set a password or remove one.</li>
     </ul>
@@ -179,16 +179,21 @@ footer { border-top: 1px solid var(--line); padding-block: 24px 36px; font-size:
           <label class="f" id="l-n">Pages in each part<input type="number" id="splitn" min="1" value="1"></label>
           <label class="f" id="l-r" hidden>Ranges<input type="text" id="splitr" placeholder="1-3, 4-10, 12"><small>One PDF for each range.</small></label>
         </div>
+        <label class="f" id="o-word" hidden>Layout<select id="wordlook"><option value="same">Same look as the PDF</option><option value="flow">Plain paragraphs, easier to rewrite</option></select><small>Both keep pictures, fonts and colours.</small></label>
+        <label class="f" id="o-scan" hidden>Scanned pages<select id="scan"><option value="eng+ara">Read as English and Arabic</option><option value="eng">Read as English</option><option value="ara">Read as Arabic</option><option value="">Leave them out</option></select><small>Used only for pages that are pictures. Check the result: reading is never perfect, above all in Arabic.</small></label>
         <label class="f" id="o-dpi" hidden>Sharpness<select id="dpi"><option value="96">Screen, 96 dpi</option><option value="150" selected>Normal, 150 dpi</option><option value="300">Print, 300 dpi</option></select></label>
         <label class="f">File name<input type="text" id="name" value="Combined"></label>
 
         <div class="opts" id="opts">
           <details><summary>Compress <span data-s="comp"></span></summary><div class="in">
             <label class="f">Make the file smaller<select id="comp"><option value="">No</option><option value="mid">Shrink pictures a little</option><option value="low">Shrink pictures a lot</option><option value="ras">Turn every page into a picture</option></select>
-            <small>The last choice suits scans. Text can no longer be selected after it.</small></label></div></details>
+            <small>The last choice suits scans. The text can still be searched after it.</small></label></div></details>
           <details><summary>Page size <span data-s="size"></span></summary><div class="in">
             <label class="f">Make all pages<select id="size"><option value="">Keep as they are</option><option>A4</option><option>A3</option><option>A2</option><option>A1</option><option>A0</option><option>Letter</option></select><small>Pages are scaled to fit. Tall pages stay tall, wide pages stay wide.</small></label>
-            <label class="f">Pictures I add go on<select id="imgpage"><option value="a4">An A4 page</option><option value="fit">A page the shape of the picture</option></select></label></div></details>
+            <label class="f">Pictures I add go on<select id="imgpage"><option value="a4">An A4 page</option><option value="fit">A page the shape of the picture</option></select></label>
+            <label class="f">Drawings I add are plotted in<select id="ink"><option value="black">Black and greys</option><option value="colour">Their own colours</option></select></label></div></details>
+          <details><summary>Make scans searchable <span data-s="ocr"></span></summary><div class="in">
+            <label class="f">Read scanned pages<select id="ocr"><option value="">No</option><option value="eng">In English</option><option value="ara">In Arabic</option><option value="eng+ara">In English and Arabic</option></select><small>The page keeps its look. The words are laid over it unseen, so they can be searched and copied.</small></label></div></details>
           <details><summary>Crop <span data-s="crop"></span></summary><div class="in"><div class="two">
             <label class="f">Top, mm<input type="number" id="ct" min="0" value="0"></label><label class="f">Bottom, mm<input type="number" id="cb" min="0" value="0"></label>
             <label class="f">Left, mm<input type="number" id="cl" min="0" value="0"></label><label class="f">Right, mm<input type="number" id="cr" min="0" value="0"></label></div>
@@ -224,11 +229,13 @@ footer { border-top: 1px solid var(--line); padding-block: 24px 36px; font-size:
   </div>
 </main>
 
-<footer><div class="container">&copy; 2026 SADA Engineering. Uses pdf.js, pdf-lib, docx-preview, SheetJS and JSZip (Apache 2.0 and MIT licences).</div></footer>
+<footer><div class="container">&copy; 2026 SADA Engineering. Uses pdf.js, pdf-lib, docx-preview, SheetJS, JSZip, Tesseract, UTIF, pako and ACadSharp (Apache 2.0 and MIT licences), and <a href="https://github.com/matbeedotcom/libreoffice-document-converter">LibreOffice for the web</a> (<a href="pdf/office/LICENSES.txt">MPL 2.0</a>).</div></footer>
 
 <dialog id="askpw"><form method="dialog"><h2>Password needed</h2><p class="msg" id="askmsg"></p>
   <label class="f" style="margin-top:12px">Password<input type="password" id="askin" autocomplete="off"></label>
   <div class="row"><span class="end"><button class="btn btn-secondary" value="no" formnovalidate>Skip this file</button><button class="btn btn-primary" value="ok">Open</button></span></div></form></dialog>
+<dialog id="askoffice"><form method="dialog"><h2>Office engine</h2><p class="msg" id="offmsg"></p>
+  <div class="row"><button class="linkbtn" value="skip">Skip this file</button><span class="end"><button class="btn btn-secondary" value="quick" id="offquick">Quick version instead</button><button class="btn btn-primary" value="full">Download and convert</button></span></div></form></dialog>
 <dialog id="draw"><h2>Draw your signature</h2><canvas id="pad" width="1040" height="380"></canvas>
   <div class="row"><label class="chk" style="margin:0"><input type="checkbox" id="blue">Blue ink</label><button class="linkbtn" type="button" id="padclear">Clear</button>
   <span class="end"><button class="btn btn-secondary" type="button" data-close>Cancel</button><button class="btn btn-primary" type="button" id="padok">Use it</button></span></div></dialog>
@@ -275,7 +282,7 @@ function pdfjs() {
 }
 async function openJs(bytes, password, ask) {
   const m = await pdfjs();
-  const t = m.getDocument({ data: bytes.slice(), password, cMapUrl: PJ + "cmaps/", cMapPacked: true, standardFontDataUrl: PJ + "standard_fonts/", wasmUrl: PJ + "wasm/", iccUrl: PJ + "iccs/", isEvalSupported: false });
+  const t = m.getDocument({ data: bytes.slice(), password, cMapUrl: PJ + "cmaps/", cMapPacked: true, standardFontDataUrl: PJ + "standard_fonts/", wasmUrl: PJ + "wasm/", iccUrl: PJ + "iccs/", isEvalSupported: false, fontExtraProperties: true });
   let used = password || "", skipped = false;
   if (ask) t.onPassword = async (give, why) => { const p = await ask(why === 2); if (p === null) { skipped = true; t.destroy(); } else { used = p; give(p); } };
   try { const d = await t.promise; return { pdf: d, password: used }; }
@@ -289,13 +296,14 @@ function change(next) { past.push(pages.map(p => ({ ...p }))); if (past.length >
 
 /* ---------- adding files ---------- */
 const IMG = /\.(jpe?g|png|webp|gif|bmp|avif|svg|ico)$/i, XLS = /\.(xlsx|xls|xlsm|xlsb|ods|csv|tsv)$/i, TXT = /\.(txt|md|log|json|xml|ini|cs|lsp|e2k|f2k|s2k)$/i;
-const ADVICE = [[/\.(pptx?|ppsx?|odp)$/i, "PowerPoint files can’t be converted here. Save it as PDF in PowerPoint, then add that."], [/\.(doc|rtf|odt)$/i, "Save it as .docx in Word first."], [/\.(heic|heif|tiff?)$/i, "This picture type isn’t supported. Save it as JPG or PNG first."], [/\.(dwg|dxf|rvt)$/i, "Drawings can’t be opened here. Plot them to PDF first."]];
-let adding = Promise.resolve(); // one after another, so files keep the order they were added in
-function addFiles(list) { const files = [...list]; return adding = adding.then(() => addEach(files)); }
+const OFF = /\.(docx|docm|doc|dot|dotx|rtf|odt|ott|epub|pptx?|pptm|pps|ppsx|odp|xlsx|xls|xlsm|xlsb|ods)$/i, QUICK = /\.(docx|xlsx|xlsm|xlsb|xls|ods)$/i; // QUICK: also opens without the Office engine
+const ADVICE = [[/\.(heic|heif)$/i, "Browsers can’t open iPhone pictures of this type. Save it as JPG first."], [/\.(rvt|rfa)$/i, "Only Revit can open it. Export the sheets to PDF or DWG in Revit, then add those."]];
+let adds = 0, adding = Promise.resolve(); // one after another, so files keep the order they were added in
+function addFiles(list) { const files = [...list]; adds++; return adding = adding.then(() => addEach(files)).finally(() => adds--); }
 async function addEach(files) {
   for (const f of files) {
     const n = note(`Opening ${f.name}…`);
-    try { const more = await addOne(f); n.remove(); if (more) note(`${f.name}: ${more}`); }
+    try { const more = await addOne(f, t => n.firstChild.textContent = t); n.remove(); if (more) note(`${f.name}: ${more}`); }
     catch (e) { n.remove(); if (e.message !== "skipped") note(`${f.name} was not added. ${plain(e)}`, true); }
   }
 }
@@ -303,12 +311,16 @@ function plain(e) {
   if (e && e.name === "InvalidPDFException") return "The file is damaged or is not a PDF.";
   return e && e.message ? e.message : "Something went wrong while reading it.";
 }
-async function addOne(f) {
-  const bytes = new Uint8Array(await f.arrayBuffer()), d = { id: ++seq, name: f.name, raw: null, note: "" };
+async function addOne(f, tell) {
+  let bytes = new Uint8Array(await f.arrayBuffer()); const d = { id: ++seq, name: f.name, raw: null, note: "" };
   const isPdf = String.fromCharCode(...bytes.subarray(0, 1024)).includes("%PDF-");
-  if (!bytes.length) throw new Error("The file is empty.");
+  if (!bytes.length) throw new Error("The file is empty."); let how = "";
+  if (bytes[0] === 0xd0 && bytes[1] === 0xcf && /\.(docx|docm|xlsx|xlsm|xlsb|pptx|pptm|ppsx)$/i.test(f.name)) bytes = await officeUnlock(bytes, f.name); // a new-style file inside an old-style shell has a password
   if (isPdf) d.bytes = bytes;
   else if (IMG.test(f.name) || /^image\/(jpeg|png|webp|gif|bmp|avif|svg)/.test(f.type)) { d.raw = f; d.bytes = await imageToPdf(f, bytes); }
+  else if (/\.tiff?$/i.test(f.name) || f.type === "image/tiff") d.bytes = await tiffToPdf(f, bytes);
+  else if (/\.(dwg|dxf)$/i.test(f.name)) { d.cad = bytes; d.bytes = await drawingToPdf(bytes, d); }
+  else if (OFF.test(f.name) && (how = await officeChoice(f.name, QUICK.test(f.name))) !== "quick") { if (how === "skip") throw new Error("skipped"); d.bytes = await officeToPdf(bytes, f.name.split(".").pop().toLowerCase(), f.name, tell); }
   else if (/\.docx$/i.test(f.name)) d.bytes = await docxToPdf(bytes, d);
   else if (XLS.test(f.name)) d.bytes = await sheetToPdf(bytes, d);
   else if (/\.html?$/i.test(f.name)) d.bytes = await htmlToPdf(decode(bytes));
@@ -353,6 +365,7 @@ function exifTurn(b) { // JPEG orientation tag, 1 when absent
   return 1;
 }
 async function imageToPdf(file, bytes) {
+  bytes = bytes || new Uint8Array(await file.arrayBuffer());
   const { PDFDocument } = await lib("PDFLib"), out = await PDFDocument.create(); let im = null;
   const jpg = bytes[0] === 0xff && bytes[1] === 0xd8, png = bytes[0] === 0x89 && bytes[1] === 0x50;
   let turn = 1; if (jpg) try { turn = exifTurn(bytes); } catch (e) {}
@@ -380,7 +393,7 @@ async function stage(width) {
 }
 async function drawStage(st, blocks, onPage) {
   // blocks: {e, W, H, top, bottom}: element, page size in px, and the blank margin kept on follow-on pages
-  const { PDFDocument, StandardFonts, TextRenderingMode } = await lib("PDFLib"), out = await PDFDocument.create(), font = await out.embedFont(StandardFonts.Helvetica);
+  const L = await lib("PDFLib"), out = await L.PDFDocument.create();
   if (st.doc.fonts) await st.doc.fonts.ready;
   await Promise.all([...st.doc.images].map(i => i.decode().catch(() => {})));
   const xs = new XMLSerializer(), w0 = st.doc.documentElement.clientWidth, h0 = Math.ceil(st.root.getBoundingClientRect().height) + 40;
@@ -390,7 +403,7 @@ async function drawStage(st, blocks, onPage) {
     const box = b.e.getBoundingClientRect(), solid = [], words = [], walk = st.doc.createTreeWalker(b.e, NodeFilter.SHOW_TEXT), rg = st.doc.createRange();
     while (walk.nextNode()) {
       const t = walk.currentNode, rx = /\S+/g; let m; if (/^(style|script)$/i.test(t.parentNode.nodeName)) continue;
-      while ((m = rx.exec(t.data))) { rg.setStart(t, m.index); rg.setEnd(t, m.index + m[0].length); const r = rg.getBoundingClientRect(); if (r.width) { solid.push([r.top, r.bottom]); if (/^[\x21-\x7e\xa1-\xff]+$/.test(m[0])) words.push([m[0], r]); } }
+      while ((m = rx.exec(t.data))) { rg.setStart(t, m.index); rg.setEnd(t, m.index + m[0].length); const r = rg.getBoundingClientRect(); if (r.width) { solid.push([r.top, r.bottom]); words.push([m[0], r]); } }
     }
     b.e.querySelectorAll("tr,img,svg").forEach(x => { const r = x.getBoundingClientRect(); if (r.height && r.height < b.H * 0.6) solid.push([r.top, r.bottom]); });
     solid.sort((p, q) => p[0] - q[0]);
@@ -405,9 +418,7 @@ async function drawStage(st, blocks, onPage) {
       const c = el("canvas", { width: Math.round(b.W * S), height: Math.round(b.H * S) }), g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, 0, off * S);
       let jpg; try { jpg = await blobBytes(await canvasBlob(c, "image/jpeg", 0.92)); } catch (e) { if (e.name === "SecurityError") throw new Error("This browser can’t convert this file. Use Chrome, Edge or Firefox."); throw e; }
       const pg = out.addPage([wpt, hpt]); pg.drawImage(await out.embedJpg(jpg), { x: 0, y: 0, width: wpt, height: hpt });
-      for (const [w, r] of words) if (r.top >= y - 1 && r.bottom <= cut + 1) { // unseen copy of the words, so they can be searched and copied
-        const size = Math.min(200, r.width * 0.75 / font.widthOfTextAtSize(w, 1)); if (size > 0.5) pg.drawText(w + " ", { x: (r.left - box.left) * 0.75, y: hpt - (r.bottom - y + off - r.height * 0.22) * 0.75, size, font, renderMode: TextRenderingMode ? TextRenderingMode.Invisible : 3 });
-      }
+      hidden(L, out, pg, words.filter(([, r]) => r.top >= y - 1 && r.bottom <= cut + 1).map(([s, r]) => ({ s, x: (r.left - box.left) * 0.75, y: (r.top - y + off) * 0.75, w: r.width * 0.75, h: r.height * 0.75 }))); // unseen copy of the words, so they can be searched and copied
       y = cut; if (onPage) onPage(out.getPageCount());
     }
   }
@@ -468,7 +479,7 @@ async function pump() {
 }
 async function renderPage(p, rot, canvas, scale) {
   const pg = await p.doc.pdf.getPage(p.index + 1), r = (pg.rotate + rot) % 360, v1 = pg.getViewport({ scale: 1, rotation: r }), v = pg.getViewport({ scale: typeof scale === "function" ? scale(v1) : scale, rotation: r });
-  canvas.width = Math.max(1, Math.round(v.width)); canvas.height = Math.max(1, Math.round(v.height)); await pg.render({ canvas, viewport: v }).promise; return v1;
+  canvas.width = Math.max(1, Math.round(v.width)); canvas.height = Math.max(1, Math.round(v.height)); await pg.render({ canvas, viewport: v, intent: busy || adds || document.hidden ? "print" : "display" }).promise; return v1;
 }
 function tile(p) {
   let li = thumbs.get(p.id); if (li) return li;
@@ -530,9 +541,11 @@ document.addEventListener("dragover", e => { if ([...e.dataTransfer.types].inclu
 document.addEventListener("dragleave", e => { if (!e.relatedTarget) document.body.classList.remove("over"); });
 document.addEventListener("drop", e => { document.body.classList.remove("over"); if (e.dataTransfer.files.length) { e.preventDefault(); addFiles(e.dataTransfer.files); } });
 document.addEventListener("paste", e => { if (e.clipboardData.files.length) addFiles(e.clipboardData.files); });
-$("imgpage").addEventListener("change", async () => {
-  for (const d of docs) if (d.raw) { d.bytes = await imageToPdf(d.raw, new Uint8Array(await d.raw.arrayBuffer())); d.pdf = (await openJs(d.bytes)).pdf; for (const [id, li] of thumbs) if (li._c._p.doc === d) { li.remove(); thumbs.delete(id); } } draw();
-});
+$("ink").addEventListener("change", () => redo(d => d.cad && drawingToPdf(d.cad, d)));
+$("imgpage").addEventListener("change", () => redo(async d => d.raw && imageToPdf(d.raw)));
+async function redo(make) {
+  for (const d of docs) { const b = await make(d); if (!b) continue; d.bytes = b; d.read = null; d.pdf = (await openJs(d.bytes)).pdf; for (const [id, li] of thumbs) if (li._c._p.doc === d) { li.remove(); thumbs.delete(id); } } draw();
+}
 
 /* ---------- view a page, place a signature ---------- */
 let pv = { i: 0, stamp: false, x: 0.62, y: 0.8, w: 0.28 };
@@ -559,11 +572,11 @@ $("sigpic").onclick = () => $("sigfile").click();
 $("sigfile").onchange = async () => { const f = $("sigfile").files[0]; $("sigfile").value = ""; if (!f) return; try { const i = new Image(); i.src = URL.createObjectURL(f); await i.decode(); const k = Math.min(1, 1200 / Math.max(i.naturalWidth, i.naturalHeight)), c = el("canvas", { width: Math.round(i.naturalWidth * k), height: Math.round(i.naturalHeight * k) }), g = c.getContext("2d"); g.drawImage(i, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height); for (let j = 0; j < d.data.length; j += 4) { const m = Math.min(d.data[j], d.data[j + 1], d.data[j + 2]); if (m > 200) d.data[j + 3] = Math.min(d.data[j + 3], Math.max(0, (250 - m) * 5.1)); } g.putImageData(d, 0, 0); const t = trim(c) || c; useSig(t.toDataURL("image/png"), t.width, t.height); } catch (e) { say("That picture could not be opened.", true); } };
 
 /* ---------- options ---------- */
-const NOTES = { one: "", each: "Use this to convert many files at once.", split: "", docx: "Text and simple tables, ready to edit. Pictures and exact layout are not kept.", xlsx: "One sheet for each page, with columns worked out from the text positions.", txt: "", png: "One picture for each page.", jpg: "One picture for each page." };
+const NOTES = { one: "", each: "Use this to convert many files at once.", split: "", docx: "", xlsx: "One sheet for each page, with columns worked out from the text positions.", txt: "", png: "One picture for each page.", jpg: "One picture for each page." };
 const isText = f => /^(docx|xlsx|txt)$/.test(f), num = id => Math.max(0, parseFloat($(id).value) || 0);
 function status() {
-  const f = $("fmt").value; $("fmt-note").textContent = NOTES[f]; $("o-split").hidden = f !== "split"; $("o-dpi").hidden = !/png|jpg/.test(f); $("opts").hidden = isText(f); $("l-n").hidden = $("splitmode").value !== "n"; $("l-r").hidden = $("splitmode").value === "n"; $("peek").hidden = f !== "one";
-  const s = { comp: !!$("comp").value, size: $("size").value, crop: ["ct", "cb", "cl", "cr"].some(num), num: $("num").checked, wm: !!$("wm").value.trim(), sig: !!(sig && sig.at), pw: !!$("pw").value, meta: !!($("mt").value.trim() || $("ma").value.trim()) };
+  const f = $("fmt").value; $("fmt-note").textContent = NOTES[f]; $("o-split").hidden = f !== "split"; $("o-dpi").hidden = !/png|jpg/.test(f); $("opts").hidden = isText(f); $("o-word").hidden = f !== "docx"; $("o-scan").hidden = !isText(f); $("l-n").hidden = $("splitmode").value !== "n"; $("l-r").hidden = $("splitmode").value === "n"; $("peek").hidden = f !== "one";
+  const s = { ocr: !!$("ocr").value, comp: !!$("comp").value, size: $("size").value, crop: ["ct", "cb", "cl", "cr"].some(num), num: $("num").checked, wm: !!$("wm").value.trim(), sig: !!(sig && sig.at), pw: !!$("pw").value, meta: !!($("mt").value.trim() || $("ma").value.trim()) };
   for (const k in s) { const x = document.querySelector(`[data-s="${k}"]`); x.textContent = s[k] ? (typeof s[k] === "string" ? s[k] : "On") : "Off"; x.className = s[k] ? "on" : ""; }
   $("pw").type = $("pwshow").checked ? "text" : "password";
 }
@@ -581,7 +594,7 @@ function toPage(pg, x, y) { // from what the reader sees (origin bottom left) to
   const c = pg.getCropBox(), r = turn(pg); if (r === 90) return [c.x + c.width - y, c.y + x]; if (r === 180) return [c.x + c.width - x, c.y + c.height - y]; if (r === 270) return [c.x + y, c.y + c.height - x]; return [c.x + x, c.y + y];
 }
 function putImage(L, pg, im, cx, cy, w, h, deg, opacity) { const a = deg * Math.PI / 180, [x, y] = toPage(pg, cx - (w / 2 * Math.cos(a) - h / 2 * Math.sin(a)), cy - (w / 2 * Math.sin(a) + h / 2 * Math.cos(a))); pg.drawImage(im, { x, y, width: w, height: h, rotate: L.degrees(turn(pg) + deg), opacity }); }
-async function textPng(t, px, color) { const c = el("canvas"), g = c.getContext("2d"), font = `600 ${px}px "Segoe UI", Arial, sans-serif`; g.font = font; c.width = Math.min(6000, Math.ceil(g.measureText(t).width) + px * 0.2); c.height = Math.ceil(px * 1.4); g.font = font; g.fillStyle = color; g.textBaseline = "middle"; g.textAlign = "center"; g.fillText(t, c.width / 2, c.height / 2, c.width); return { bytes: await blobBytes(await canvasBlob(c, "image/png")), r: c.width / c.height }; }
+async function textPng(t, px, color, weight = 600) { const c = el("canvas"), g = c.getContext("2d"), font = `${weight} ${px}px "Segoe UI", Arial, sans-serif`; g.font = font; c.width = Math.min(6000, Math.ceil(g.measureText(t).width) + px * 0.2); c.height = Math.ceil(px * 1.4); g.font = font; g.fillStyle = color; g.textBaseline = "middle"; g.textAlign = "center"; g.fillText(t, c.width / 2, c.height / 2, c.width); return { bytes: await blobBytes(await canvasBlob(c, "image/png")), r: c.width / c.height }; }
 async function openLib(d) {
   const { PDFDocument } = await lib("PDFLib");
   try { return await PDFDocument.load(d.bytes, { password: d.password, updateMetadata: false }); } catch (e) { console.error(e); throw new Error(`${d.name} can be viewed but not edited: its structure is damaged or its protection isn’t supported. Print it to a new PDF and add that.`); }
@@ -598,6 +611,7 @@ async function buildPdf(list) {
     list.forEach(p => out.addPage(got.get(p.id)));
   }
   const P = out.getPages(); list.forEach((p, i) => { if (p.rot) P[i].setRotation(L.degrees((turn(P[i]) + p.rot) % 360)); });
+  if ($("ocr").value) await addScanText(L, out, P, list, $("ocr").value);
   if (sig && sig.at) { const im = await out.embedPng(sig.url); list.forEach((p, i) => { if (!sig.at.all && p.id !== sig.at.page) return; const [W, H] = seenSize(P[i]), w = sig.at.w * W, h = w * sig.ratio; putImage(L, P[i], im, sig.at.x * W + w / 2, H - sig.at.y * H - h / 2, w, h, 0, 1); }); }
   const crop = { t: num("ct") * MM, b: num("cb") * MM, l: num("cl") * MM, r: num("cr") * MM }, size = SIZES[$("size").value];
   for (const pg of P) {
@@ -626,7 +640,7 @@ async function buildPdf(list) {
     }
   }
   const comp = $("comp").value; if (comp === "mid" || comp === "low") await shrink(L, out, comp === "mid" ? 2000 : 1200, comp === "mid" ? 0.72 : 0.5);
-  if (comp === "ras") { const j = await openJs(await out.save()); out = await L.PDFDocument.create(); for (let i = 1; i <= j.pdf.numPages; i++) { const c = el("canvas"), v = await renderPage({ doc: j, index: i - 1 }, 0, c, v1 => Math.min(130 / 72, 5000 / Math.max(v1.width, v1.height))); out.addPage([v.width, v.height]).drawImage(await out.embedJpg(await blobBytes(await canvasBlob(c, "image/jpeg", 0.6))), { x: 0, y: 0, width: v.width, height: v.height }); prog(i / j.pdf.numPages); } j.pdf.loadingTask.destroy(); }
+  if (comp === "ras") { const j = await openJs(await out.save()); out = await L.PDFDocument.create(); for (let i = 1; i <= j.pdf.numPages; i++) { const c = el("canvas"), v = await renderPage({ doc: j, index: i - 1 }, 0, c, v1 => Math.min(130 / 72, 5000 / Math.max(v1.width, v1.height))); const q = out.addPage([v.width, v.height]); q.drawImage(await out.embedJpg(await blobBytes(await canvasBlob(c, "image/jpeg", 0.6))), { x: 0, y: 0, width: v.width, height: v.height }); hidden(L, out, q, await seenWords(j, i)); prog(i / j.pdf.numPages); } j.pdf.loadingTask.destroy(); }
   if ($("mt").value.trim()) out.setTitle($("mt").value.trim()); if ($("ma").value.trim()) out.setAuthor($("ma").value.trim());
   const pw = $("pw").value; if (pw) await out.encrypt({ userPassword: pw, ownerPassword: pw, permissions: { printing: "highResolution", copying: true, modifying: true, annotating: true, fillingForms: true, contentAccessibility: true, documentAssembly: true } });
   return out.save();
@@ -642,54 +656,6 @@ async function shrink(L, out, max, q) { // re-saves the JPEG photos inside the f
   }
 }
 
-/* ---------- PDF to text, Word, Excel ---------- */
-const AR = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/;
-async function readLines(p) { // rows of text cells, in the order a person reads them
-  const m = await pdfjs(), pg = await p.doc.pdf.getPage(p.index + 1), v = pg.getViewport({ scale: 1, rotation: (pg.rotate + p.rot) % 360 }), tc = await pg.getTextContent(), it = [];
-  for (const i of tc.items) if (i.str && i.str.trim()) { const t = m.Util.transform(v.transform, i.transform), h = Math.hypot(t[2], t[3]) || 10, a = Math.atan2(t[1], t[0]); if (Math.abs(a) > 0.2) { it.push({ x: t[4], y: t[5], w: h, h, s: i.str, solo: true }); continue; } it.push({ x: t[4], y: t[5], w: i.width, h, s: i.str }); }
-  it.sort((a, b) => a.y - b.y || a.x - b.x); const rows = [];
-  for (const i of it) { const r = rows.slice(-4).reverse().find(r => !i.solo && !r.solo && Math.abs(r.y - i.y) < Math.min(r.h, i.h) * 0.5); if (r) { r.items.push(i); r.h = Math.max(r.h, i.h); } else rows.push({ y: i.y, h: i.h, solo: i.solo, items: [i] }); }
-  for (const r of rows) {
-    r.items.sort((a, b) => a.x - b.x); const cells = []; let c = null;
-    for (const i of r.items) { const gap = c ? i.x - (c.x + c.w) : 0; if (!c || gap > r.h * 1.1) { c = { x: i.x, w: i.w, parts: [i] }; cells.push(c); } else { c.parts.push(i); c.w = Math.max(c.w, i.x + i.w - c.x); } }
-    for (const q of cells) { const rtl = q.parts.reduce((n, i) => n + (AR.test(i.s) ? i.s.length : 0), 0) * 2 > q.parts.reduce((n, i) => n + i.s.length, 0); if (rtl) q.parts.reverse(); q.rtl = rtl; let s = "", prev = null; for (const i of q.parts) { const gap = prev ? (rtl ? prev.x - (i.x + i.w) : i.x - (prev.x + prev.w)) : 0; s += (prev && gap > r.h * 0.15 && !/\s$/.test(s) && !/^\s/.test(i.s) ? " " : "") + i.s; prev = i; } q.s = s.replace(/\s+/g, " ").trim(); }
-    r.cells = cells; r.rtl = cells.filter(q => q.rtl).length * 2 > cells.length;
-  }
-  return { rows, W: v.width, H: v.height };
-}
-function toGrid(rows) { // columns = bands of x that cells of multi-cell rows share
-  let bands = rows.filter(r => r.cells.length > 1).flatMap(r => r.cells.map(c => [c.x, c.x + c.w])).sort((a, b) => a[0] - b[0]); const m = [];
-  for (const b of bands) { const l = m[m.length - 1]; if (l && b[0] < l[1] - 1) l[1] = Math.max(l[1], b[1]); else m.push([...b]); } if (!m.length) m.push([0, 1e5]);
-  return rows.map(r => { const o = Array(m.length).fill(""); for (const c of r.cells) { let best = 0, bv = -1e9; m.forEach((b, i) => { const v = Math.min(b[1], c.x + c.w) - Math.max(b[0], c.x) - (r.cells.length === 1 ? Math.abs(b[0] - c.x) : 0); if (v > bv) { bv = v; best = i; } }); o[best] = o[best] ? o[best] + " " + c.s : c.s; } return o; });
-}
-const xml = s => s.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g, "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-function wPara(t, h, rtl, brk) { const sz = Math.max(12, Math.min(96, Math.round(h * 2))), r = AR.test(t); return `<w:p><w:pPr>${brk ? "<w:pageBreakBefore/>" : ""}${rtl ? "<w:bidi/>" : ""}<w:spacing w:after="80"/></w:pPr><w:r><w:rPr><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>${r ? "<w:rtl/>" : ""}</w:rPr><w:t xml:space="preserve">${xml(t)}</w:t></w:r></w:p>`; }
-async function toDocx(list, step) {
-  let body = "", blank = 0, W = 0, H = 0;
-  for (let k = 0; k < list.length; k++) {
-    const { rows, W: w, H: h } = await readLines(list[k]); step(k + 1); if (!k) { W = w; H = h; } if (!rows.length) blank++; let brk = k > 0; const right = Math.max(0, ...rows.map(r => Math.max(...r.cells.map(c => c.x + c.w)))), left = Math.min(1e5, ...rows.map(r => r.cells[0].x));
-    if (!rows.length) body += wPara("", 10, false, brk);
-    for (let i = 0; i < rows.length;) {
-      let j = i; while (j < rows.length && rows[j].cells.length > 1) j++;
-      if (j - i >= 2) { const g = toGrid(rows.slice(i, j)), n = g[0].length, cw = Math.floor(9000 / n), edge = ["top", "left", "bottom", "right", "insideH", "insideV"].map(e => `<w:${e} w:val="single" w:sz="4" w:color="999999"/>`).join(""); if (brk) { body += wPara("", 4, false, true); brk = false; } body += `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${edge}</w:tblBorders></w:tblPr><w:tblGrid>${`<w:gridCol w:w="${cw}"/>`.repeat(n)}</w:tblGrid>${g.map((r, y) => `<w:tr>${r.map(c => `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/></w:tcPr>${wPara(c, rows[i + y].h, AR.test(c))}</w:tc>`).join("")}</w:tr>`).join("")}</w:tbl>${wPara("", 6)}`; i = j; continue; }
-      const r = rows[i]; let t = r.cells.map(c => c.s); if (r.rtl) t.reverse(); t = t.join("   "); let last = r; i++;
-      while (i < rows.length && rows[i].cells.length === 1 && last.cells.length === 1 && !last.solo && !rows[i].solo && rows[i].rtl === last.rtl && Math.abs(rows[i].h - last.h) < last.h * 0.12 && rows[i].y - last.y < last.h * 1.7 && last.cells[0].w > (right - left) * 0.72) { t += " " + rows[i].cells[0].s; last = rows[i++]; }
-      body += wPara(t, r.h, r.rtl, brk); brk = false;
-    }
-  }
-  const Z = await lib("JSZip"), z = new Z(), tw = v => Math.min(31000, Math.round(v * 20)), ns = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"', head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-  z.file("[Content_Types].xml", head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
-  z.file("_rels/.rels", head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
-  z.file("word/document.xml", head + `<w:document ${ns}><w:body>${body}<w:sectPr><w:pgSz w:w="${tw(W)}" w:h="${tw(H)}"${W > H ? ' w:orient="landscape"' : ""}/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`);
-  return { bytes: await z.generateAsync({ type: "uint8array", compression: "DEFLATE" }), blank };
-}
-async function toXlsx(list, step) {
-  const X = await lib("XLSX"), wb = X.utils.book_new(); let blank = 0;
-  for (let k = 0; k < list.length; k++) { const { rows } = await readLines(list[k]); step(k + 1); if (!rows.length) blank++; const g = toGrid(rows).map(r => r.map(c => /^-?(\d{1,15}|\d{1,3}(,\d{3})+)(\.\d+)?$/.test(c) && !/^-?0\d/.test(c) ? +c.replace(/,/g, "") : c || null)), ws = X.utils.aoa_to_sheet(g.length ? g : [[]]); if (g.length) ws["!cols"] = g[0].map((_, i) => ({ wch: Math.min(50, Math.max(8, ...g.map(r => String(r[i] ?? "").length + 1))) })); X.utils.book_append_sheet(wb, ws, `Page ${k + 1}`); }
-  return { bytes: new Uint8Array(X.write(wb, { type: "array", bookType: "xlsx" })), blank };
-}
-async function toTxt(list, step) { let o = [], blank = 0; for (let k = 0; k < list.length; k++) { const { rows } = await readLines(list[k]); step(k + 1); if (!rows.length) blank++; o.push(rows.map(r => (r.rtl ? r.cells.slice().reverse() : r.cells).map(c => c.s).join("\t")).join("\r\n")); } return { bytes: new TextEncoder().encode("\ufeff" + o.join("\r\n\r\n")), blank }; }
-
 /* ---------- saving ---------- */
 const MIME = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", txt: "text/plain", png: "image/png", jpg: "image/jpeg", zip: "application/zip" };
 const safe = s => s.replace(/[\\/:*?"<>|\x00-\x1f]/g, "_").replace(/^\.+/, "").trim() || "Document";
@@ -703,7 +669,7 @@ function ranges(t, n) { const o = []; for (const s of t.split(/[,;]+/)) { if (!s
 async function make() {
   const fmt = $("fmt").value, list = $("scope").value === "sel" ? selected() : pages, base = safe($("name").value.replace(/\.(pdf|docx|xlsx|txt|zip)$/i, "")), step = k => prog(k / list.length), pad = i => String(i).padStart(String(list.length).length, "0");
   if (!list.length) throw new Error("No pages are selected. Click pages to select them, or choose All pages.");
-  if (isText(fmt)) { const r = await { docx: toDocx, xlsx: toXlsx, txt: toTxt }[fmt](list, step); if (r.blank === list.length) throw new Error("These pages are pictures or scans, so there is no text to take out."); return { files: [{ name: `${base}.${fmt}`, bytes: r.bytes }], base, extra: r.blank ? ` ${r.blank} of ${list.length} pages had no text (scans or pictures).` : "" }; }
+  if (isText(fmt)) { const r = await { docx: toDocx, xlsx: toXlsx, txt: toTxt }[fmt](list, step); if (r.blank === list.length && fmt !== "docx") throw new Error($("scan").value ? "No words could be read on these pages." : "These pages are scans. Choose a language under Scanned pages to read them."); return { files: [{ name: `${base}.${fmt}`, bytes: r.bytes }], base, extra: r.blank ? ` ${r.blank} of ${list.length} pages had no words on them.` : "" }; }
   if (fmt === "one") return { files: [{ name: base + ".pdf", bytes: await buildPdf(list) }], base };
   if (fmt === "each") { const files = [], ds = [...new Set(list.map(p => p.doc))]; for (const d of ds) { files.push({ name: safe(d.name.replace(/\.[^.]+$/, "")) + ".pdf", bytes: await buildPdf(list.filter(p => p.doc === d)) }); prog(files.length / ds.length); } return { files, base }; }
   if (fmt === "split") { const n = Math.max(1, Math.floor(num("splitn")) || 1), rs = $("splitmode").value === "r" ? ranges($("splitr").value, list.length) : Array.from({ length: Math.ceil(list.length / n) }, (_, i) => [i * n + 1, Math.min(list.length, (i + 1) * n)]), files = []; for (const [a, b] of rs) { files.push({ name: `${base} ${pad(a)}${b > a ? "-" + pad(b) : ""}.pdf`, bytes: await buildPdf(list.slice(a - 1, b)) }); prog(files.length / rs.length); } return { files, base }; }
@@ -721,5 +687,6 @@ $("go").onclick = () => run(false); $("peek").onclick = () => run(true);
 window.addEventListener("beforeunload", e => { if (pages.length && !window.__quiet) e.preventDefault(); });
 status();
 </script>
+<script src="pdf-extra.js?v=2"></script>
 </body>
 </html>
